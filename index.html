@@ -119,6 +119,21 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radiu
 .arrow{color:var(--b);flex:none}
 .more{display:grid;gap:10px;margin-top:18px}
 @media(min-width:760px){.more{grid-template-columns:1fr 1fr}}
+/* aws */
+.flow{display:grid;gap:10px;margin-top:30px;padding:22px}
+.lane{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+.node{padding:14px 16px;border-radius:14px;background:#ffffff0c;border:1px solid var(--line);text-align:center;font-size:13px}
+.node b{display:block;font-size:14px;color:var(--tx)}
+.node span{color:var(--mut);font-size:12px}
+.node.o{border-color:#fb923c77}.node.v{border-color:#8b5cf677}.node.c{border-color:#22d3ee77}.node.p{border-color:#f472b677}
+.ar{text-align:center;color:var(--b);font:700 14px ui-monospace,Menlo,monospace;animation:nudge 1.6s ease-in-out infinite}
+.ar::before{content:"↓"}
+@keyframes nudge{50%{transform:translateY(4px)}}
+.split{display:grid;gap:8px}
+.flow-label{font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);text-align:center}
+@media(min-width:900px){.lane{flex-direction:row;align-items:center}.lane .node{flex:1}.ar{flex:none;animation-name:nudgeX}.ar::before{content:"→"}.split{flex:1.1}}
+@keyframes nudgeX{50%{transform:translateX(4px)}}
+.svc{padding:20px}.svc h3{font-size:17px;margin:6px 0}.svc p{font-size:14px;color:var(--mut)}.svc .ic{font-size:22px}
 /* marquee */
 .marq{overflow:hidden;border-block:1px solid var(--line);padding:18px 0;mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .track{display:flex;gap:44px;width:max-content;animation:mq 38s linear infinite;color:var(--mut);font:600 15px ui-monospace,Menlo,monospace}
@@ -138,7 +153,7 @@ footer a:hover{color:var(--b)}
 <canvas id="bg"></canvas>
 
 <nav class="glass">
-  <a href="#top" class="on">Home</a><a href="#amber">App Prism Studio</a><a href="#work">Work</a><a href="#blog">Blog</a><a href="ANBU_SEKAR_iOS_ReactNative_Developer_Jul_2026.pdf" download>Resume</a><a href="#" data-schedule>Meet</a><a href="#contact">Contact</a>
+  <a href="#top" class="on">Home</a><a href="#amber">App Prism Studio</a><a href="#work">Work</a><a href="#cloud">AWS</a><a href="#blog">Blog</a><a href="ANBU_SEKAR_iOS_ReactNative_Developer_Jul_2026.pdf" download>Resume</a><a href="#" data-schedule>Meet</a><a href="#contact">Contact</a>
 </nav>
 
 <header class="hero wrap" id="top">
@@ -231,6 +246,55 @@ footer a:hover{color:var(--b)}
   </div>
 </section>
 
+<section id="cloud" class="wrap">
+  <span class="eyebrow reveal">Cloud · AWS</span>
+  <h2 class="reveal">Backends that <span class="grad">scale quietly</span></h2>
+  <p class="lead reveal">Beyond the app, I design and run the AWS side: serverless APIs, data, delivery and secure domains. Here is the reference architecture I work from.</p>
+  <div class="flow glass reveal">
+    <div class="flow-label">Reference architecture · serverless app + static delivery</div>
+    <div class="lane">
+      <div class="node"><b>📱 Client</b><span>iOS · React Native · Web</span></div><div class="ar"></div>
+      <div class="node o"><b>Route 53</b><span>DNS, health checks, routing</span></div><div class="ar"></div>
+      <div class="node c"><b>CloudFront</b><span>CDN, edge caching, HTTPS</span><br><span class="mono" style="color:var(--amber)">🔒 ACM certificate</span></div><div class="ar"></div>
+      <div class="split">
+        <div class="node v"><b>S3 bucket</b><span>static assets, uploads, docs</span></div>
+        <div class="node o"><b>API Gateway</b><span>REST / WebSocket APIs</span></div>
+      </div>
+    </div>
+    <div class="lane" style="justify-content:flex-end">
+      <div class="node o" style="flex:.5"><b>Lambda</b><span>business logic, auth, integrations</span></div><div class="ar"></div>
+      <div class="node p" style="flex:.5"><b>DynamoDB</b><span>low-latency NoSQL data</span></div>
+    </div>
+  </div>
+  <div class="grid c3">
+    <div class="svc glass reveal"><span class="ic">λ</span><h3>AWS Lambda</h3><p>Event-driven functions behind API Gateway for mobile backends and Alexa skills. No servers to patch, and cost follows usage.</p></div>
+    <div class="svc glass reveal"><span class="ic">🗄</span><h3>DynamoDB</h3><p>Key-based data models designed around access patterns, for single-digit-millisecond reads at any scale.</p></div>
+    <div class="svc glass reveal"><span class="ic">🌐</span><h3>CloudFront</h3><p>Global edge delivery for static sites and assets, with caching and HTTPS in front of S3 or an API origin.</p></div>
+    <div class="svc glass reveal"><span class="ic">🧭</span><h3>Route 53</h3><p>Domain and DNS management, plus routing to CloudFront distributions and APIs under your own domain.</p></div>
+    <div class="svc glass reveal"><span class="ic">🔒</span><h3>AWS Certificate Manager</h3><p>Free, auto-renewing SSL/TLS certificates attached to CloudFront and API Gateway so every endpoint is HTTPS.</p></div>
+    <div class="svc glass reveal"><span class="ic">🪣</span><h3>S3 bucket</h3><p>Durable storage for static hosting, user uploads and documents, kept private behind CloudFront with scoped access.</p></div>
+  </div>
+  <div class="chips reveal" style="justify-content:center;margin-top:22px"><span class="chip">API Gateway</span><span class="chip">IAM least-privilege</span><span class="chip">Serverless</span><span class="chip">Architecture design</span><span class="chip">Cost-aware</span></div>
+
+  <div class="glass reveal" style="margin-top:34px;padding:clamp(22px,4vw,40px);border-color:#22d3ee44">
+    <span class="eyebrow">Case study</span>
+    <h3 style="font-size:clamp(22px,4vw,32px);letter-spacing:-.02em;margin-bottom:6px">Alexa skill on <span class="grad">serverless AWS</span></h3>
+    <p class="lead" style="margin-bottom:22px">A voice experience for Amazon Alexa, backed entirely by managed AWS services so there is nothing to patch or scale by hand.</p>
+    <div class="lane">
+      <div class="node"><b>🎙 Voice</b><span>user speaks to Alexa</span></div><div class="ar"></div>
+      <div class="node c"><b>Alexa Skill</b><span>intents &amp; slots</span></div><div class="ar"></div>
+      <div class="node o"><b>Lambda</b><span>handles each intent</span></div><div class="ar"></div>
+      <div class="node p"><b>DynamoDB</b><span>sessions &amp; user data</span></div>
+    </div>
+    <div class="grid c3" style="margin-top:22px">
+      <div><span class="tag">Challenge</span><p style="color:var(--mut);font-size:14.5px;margin-top:6px">Respond to spoken requests within Alexa’s tight response window, with state that survives between turns of a conversation.</p></div>
+      <div><span class="tag">Approach</span><p style="color:var(--mut);font-size:14.5px;margin-top:6px">One Lambda function per skill endpoint routes each intent. DynamoDB holds session and user data keyed for fast lookups. Access is scoped with least-privilege IAM roles.</p></div>
+      <div><span class="tag">Outcome</span><p style="color:var(--mut);font-size:14.5px;margin-top:6px">A skill with no servers to run, cost that follows usage, and a backend that scales with traffic without redesign.</p></div>
+    </div>
+    <div class="chips"><span class="chip">Alexa Skills Kit</span><span class="chip">AWS Lambda</span><span class="chip">DynamoDB</span><span class="chip">IAM</span></div>
+  </div>
+</section>
+
 <div class="marq"><div class="track" id="track"></div></div>
 
 <section id="blog" class="wrap">
@@ -283,7 +347,7 @@ footer a:hover{color:var(--b)}
 
 <script>
 /* Paste your Calendly, Cal.com, or Google Appointment schedule URL here (leave '' to use email). */
-const SCHEDULE_MEETING_URL = '';
+const SCHEDULE_MEETING_URL = 'https://calendly.com/saianbusekar/30min';
 
 (function bindScheduleLinks(){
   const body = 'Hi Anbu,\n\nI would like to schedule a meeting.\n\nPreferred date & time (IST):\nYour timezone:\nTopic:\n\nThanks,\n';
@@ -353,13 +417,13 @@ upd();
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!tm&&+sc.value===0){pb.click();o.disconnect()}},{threshold:.5}).observe($('#amberScreen'));
 
 /* marquee */
-const tech=['Native iOS','Swift','SwiftUI','Native Android','Kotlin','Jetpack Compose','Flutter','Dart','React Native','TypeScript','Cross-platform','Performance tuning','Memory management','Instruments','AI-augmented delivery','ARKit','SPM','Gradle','Jest','XCTest','Play Store','App Store'];
+const tech=['Native iOS','Swift','SwiftUI','Native Android','Kotlin','Jetpack Compose','Flutter','Dart','React Native','TypeScript','Cross-platform','Performance tuning','Memory management','Instruments','AI-augmented delivery','ARKit','SPM','Gradle','Jest','XCTest','Play Store','App Store','AWS Lambda','DynamoDB','CloudFront','Route 53','S3'];
 $('#track').innerHTML=[...tech,...tech].map(t=>`<span>◆ ${t}</span>`).join('');
 
 /* reveal + nav */
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
-const links=[...document.querySelectorAll('nav a')],secs=links.map(a=>$(a.getAttribute('href')));
+const links=[...document.querySelectorAll('nav a')].filter(a=>/^#.+/.test(a.getAttribute('href'))),secs=links.map(a=>$(a.getAttribute('href')));
 addEventListener('scroll',()=>{let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.4)k=i});links.forEach((a,i)=>a.classList.toggle('on',i===k))},{passive:true});
 </script>
 </body>
